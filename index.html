@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TechStore | Modern E-Commerce</title>
+
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("user_fake_key_123"); 
+        })();
+    </script>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div id="toast" class="toast"></div>
+
+    <nav class="navbar">
+        <div class="logo cursor-pointer" onclick="location.reload()">
+            Tech<span>Store</span>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search gadgets..." oninput="searchProducts()"/>
+        </div>
+
+        <div class="nav-icons">
+            <select onchange="sortProducts(this.value)">
+                <option value="">Sort</option>
+                <option value="low">Low → High</option>
+                <option value="high">High → Low</option>
+            </select>
+            
+            <button onclick="showOrderHistory()" title="My Orders">
+                <i class="fas fa-box-open"></i>
+            </button>
+            <button onclick="showWishlist()" title="Wishlist">❤️</button>
+            <button onclick="toggleAuth()" id="authBtn" title="Account">Login</button>
+            <button id="darkToggle">🌙</button>
+
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Upgrade Your <span>Tech Lifestyle</span></h1>
+        <p>Discover latest mobiles, laptops, smart watches and accessories at best prices.</p>
+    </section>
+
+    <section class="features">
+        <div class="card"><h3>🚚 Fast Delivery</h3><p>Quick & safe delivery</p></div>
+        <div class="card"><h3>🔒 Secure Payments</h3><p>Encrypted checkout</p></div>
+        <div class="card"><h3>⭐ Premium Products</h3><p>Top branded gadgets</p></div>
+        <div class="card"><h3>📞 24/7 Support</h3><p>Always here</p></div>
+    </section>
+
+    <section class="filter-container">
+        <button class="btn-filter active" onclick="filterProducts('All', this)">All</button>
+        <button class="btn-filter" onclick="filterProducts('Mobile', this)">Mobiles</button>
+        <button class="btn-filter" onclick="filterProducts('Laptop', this)">Laptops</button>
+        <button class="btn-filter" onclick="filterProducts('Watch', this)">Watches</button>
+        <button class="btn-filter" onclick="filterProducts('Accessories', this)">Accessories</button>
+    </section>
+
+    <main id="product-grid" class="container"></main>
+
+    <section class="stats">
+        <div><h2>50+</h2><p>Products</p></div>
+        <div><h2>10k+</h2><p>Customers</p></div>
+        <div><h2>4.8★</h2><p>Rating</p></div>
+        <div><h2>100%</h2><p>Secure</p></div>
+    </section>
+
+    <section class="testimonials">
+        <div class="card"><p>“Amazing UI & delivery!”</p><strong>- Rahul</strong></div>
+        <div class="card"><p>“Best college project.”</p><strong>- Sneha</strong></div>
+        <div class="card"><p>“Cart & dark mode 🔥”</p><strong>- Amit</strong></div>
+    </section>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times cursor-pointer" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items-container"></div>
+        <div class="cart-footer">
+            <h4>Total: $<span id="total-price">0</span></h4>
+            <button class="btn-checkout" onclick="openPayment()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-box" id="modal-content"></div>
+    </div>
+
+    <div id="payment-modal" class="modal">
+        <div class="payment-card">
+            <h2>Secure Payment</h2>
+            <div class="payment-methods">
+                <div class="method active"><i class="fas fa-credit-card"></i><br>Card</div>
+                <div class="method"><i class="fab fa-google-pay"></i><br>UPI</div>
+            </div>
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="text" placeholder="1234 5678 9101 1121"/>
+            </div>
+            <div class="input-group">
+                <label>Card Holder Name</label>
+                <input type="text" placeholder="John Doe"/>
+            </div>
+            <div class="pay-row">
+                <div class="input-group">
+                    <label>Expiry</label>
+                    <input type="text" placeholder="MM/YY"/>
+                </div>
+                <div class="input-group">
+                    <label>CVV</label>
+                    <input type="password" placeholder="***"/>
+                </div>
+            </div>
+            <button class="btn-pay" onclick="completePayment()">Pay Now</button>
+            <button onclick="document.getElementById('payment-modal').style.display='none'" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <div id="auth-box" class="modal">
+        <div class="modal-box modal-auth-box">
+            <i class="fas fa-times close-icon-top" onclick="toggleAuth()"></i>
+
+            <div id="login-form">
+                <h2 class="auth-title">Welcome Back!</h2>
+                <p class="auth-subtitle">Enter your details to login</p>
+                <div class="auth-input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email Address">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-pass" placeholder="Password">
+                </div>
+                <button class="btn-auth" onclick="handleLogin()">Login</button>
+                <div class="auth-switch">
+                    Don't have an account? <span class="cursor-pointer" onclick="toggleSignForms()">Sign Up</span>
+                </div>
+            </div>
+
+            <div id="signup-form" class="form-hidden">
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Join our tech community</p>
+                <div class="auth-input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signup-name" placeholder="Full Name">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signup-email" placeholder="Email Address">
+                </div>
+                <div class="auth-input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signup-pass" placeholder="Create Password">
+                </div>
+                <button class="btn-auth" onclick="handleSignUp()">Register</button>
+                <div class="auth-switch">
+                    Already a member? <span class="cursor-pointer" onclick="toggleSignForms()">Login Here</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button onclick="location.reload()" title="Home">🏠</button>
+        <button onclick="showOrderHistory()" title="Orders">📦</button>
+        <button onclick="showWishlist()" title="Wishlist">❤️</button>
+        <button onclick="toggleCart()" title="Cart">🛒</button>
+    </div>
+
+    <footer class="main-footer">
+        <div class="mb-25">
+            <h3 class="footer-brand">TechStore</h3>
+            <p class="footer-desc">Your one-stop shop for premium gadgets and electronics.</p>
+        </div>
+        <div class="footer-socials">
+            <i class="fab fa-facebook fb-icon cursor-pointer"></i>
+            <i class="fab fa-instagram ig-icon cursor-pointer"></i>
+            <i class="fab fa-twitter tw-icon cursor-pointer"></i>
+        </div>
+        <div class="mb-30">
+            <a href="admin.html" class="admin-link-btn">
+                <i class="fas fa-user-shield"></i> Admin Panel
+            </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 TechStore. Built with ❤️ for Developers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

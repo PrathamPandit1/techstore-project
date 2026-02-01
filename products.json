@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15 Pro",
+    "price": 999,
+    "category": "Mobile",
+    "img": "images/mobile/mobile1.webp",
+    "description": "The latest iPhone with a titanium design and A17 Pro chip for pro-level performance.",
+    "stock": 30
+  },
+  {
+    "id": 2,
+    "name": "Samsung S24 Ultra",
+    "price": 1199,
+    "category": "Mobile",
+    "img": "images/mobile/mobile3.png",
+    "description": "Experience the power of Galaxy AI with a stunning display and pro-grade camera.",
+    "stock": 50
+  },
+  {
+    "id": 3,
+    "name": "MacBook M3",
+    "price": 1299,
+    "category": "Laptop",
+    "img": "images/laptop/laptop1.jpg",
+    "description": "Supercharged by M3 chip, the MacBook Air is incredible for work and play.",
+    "stock": 5
+  },
+  {
+    "id": 4,
+    "name": "Dell XPS 13",
+    "price": 1099,
+    "category": "Laptop",
+    "img": "images/laptop/laptop2.jpg",
+    "description": "A refined 13-inch laptop with a stunning InfinityEdge display and high performance.",
+    "stock": 35
+  },
+  {
+    "id": 5,
+    "name": "Apple Watch 9",
+    "price": 399,
+    "category": "Watch",
+    "img": "images/watches/watch1.jpg",
+    "description": "A smarter, brighter, and more powerful watch with advanced health features.",
+    "stock": 20
+  },
+  {
+    "id": 6,
+    "name": "Pixel Watch 2",
+    "price": 329,
+    "category": "Watch",
+    "img": "images/watches/watch3.jpg",
+    "description": "The best of Google and Fitbit combined in a beautiful, sleek circular design.",
+    "stock": 100
+  },
+  {
+    "id": 7,
+    "name": "AirPods Pro",
+    "price": 249,
+    "category": "Accessories",
+    "img": "images/accessories/acc1.webp",
+    "description": "Immersive sound with Active Noise Cancellation and a customizable fit.",
+    "stock": 25
+  },
+  {
+    "id": 8,
+    "name": "Power Bank",
+    "price": 49,
+    "category": "Accessories",
+    "img": "images/accessories/acc5.jpg",
+    "description": "High-capacity 20,000mAh portable charger with fast charging support.",
+    "stock": 50
+  },
+  {
+  "id": 1769939445197,
+  "name": "iphone 17",
+  "price": 2000,
+  "category": "Mobile",
+  "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGk87B6EEP4GDDcQIJpw5CSntMv5bQwfgYxw&s",
+  "description": "best phone",
+  "stock": 10
+}
+]

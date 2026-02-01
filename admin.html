@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TechStore</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-box {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .btn-gen {
+            background: #2563eb;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #admin-login {
+            text-align: center;
+        }
+
+        #admin-panel {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="admin-login" class="admin-box">
+        <h2>🔒 Admin Access</h2>
+        <input type="password" id="adminPass" placeholder="Enter Password (admin123)" style="margin-top: 20px;">
+        <button class="btn-gen" onclick="checkPass()">Login</button>
+    </div>
+
+    <div id="admin-panel" class="admin-box">
+        <h2>✨ Add New Product</h2>
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="pName" placeholder="e.g. iPhone 16 Pro">
+        </div>
+
+        <div class="form-group">
+            <label>Image URL / Path</label>
+            <input type="text" id="pImg" placeholder="e.g. images/mobile/new.jpg or online link">
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Price ($)</label>
+                <input type="number" id="pPrice" placeholder="999">
+            </div>
+
+            <div style="flex: 1;">
+                <label>Stock</label>
+                <input type="number" id="pStock" placeholder="10">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select id="pCat">
+                <option value="Mobile">Mobile</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Watch">Watch</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea id="pDesc" rows="3" placeholder="Short product details..."></textarea>
+        </div>
+
+        <button class="btn-gen" onclick="addProduct()">Add Product to Store 🚀</button>
+
+        <h3 style="margin-top: 30px;">Last Added Product Preview:</h3>
+        <textarea id="output"
+                  style="background: #f8fafc; font-family: monospace; color: #1e293b; width:100%;"
+                  rows="8"
+                  readonly></textarea>
+
+                  <button class="btn-gen" 
+        style="background: #ef4444; margin-top: 20px;" 
+        onclick="resetDatabase()">
+    ⚠️ Reset Database (Delete All Added Products)
+</button>
+
+        <button class="btn-gen"
+                style="background: #64748b;"
+                onclick="window.location.href='index.html'">
+            Back to Store
+        </button>
+    </div>
+
+    <script>
+        function checkPass() {
+            if (document.getElementById('adminPass').value === "admin123") {
+                document.getElementById('admin-login').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                alert("Wrong Password!");
+            }
+        }
+
+        function addProduct() {
+            const name  = document.getElementById('pName').value;
+            const price = document.getElementById('pPrice').value;
+            const cat   = document.getElementById('pCat').value;
+            const stock = document.getElementById('pStock').value;
+            const desc  = document.getElementById('pDesc').value;
+            const img   = document.getElementById('pImg').value;
+
+            if (!name || !price || !img) return alert("Please fill Name, Price and Image URL!");
+
+            const newProduct = {
+                id: Date.now(), 
+                name: name,
+                price: Number(price),
+                category: cat,
+                img: img,
+                description: desc,
+                stock: Number(stock)
+            };
+
+            // --- Database Logic ---
+            // 1. Get old data from LocalStorage
+            let currentProducts = JSON.parse(localStorage.getItem("techStore_products")) || [];
+            
+            // 2. Add new product to the list
+            currentProducts.push(newProduct);
+            
+            // 3. Save back to LocalStorage
+            localStorage.setItem("techStore_products", JSON.stringify(currentProducts));
+
+            // 4. Show preview in the textarea
+            document.getElementById('output').value = JSON.stringify(newProduct, null, 2);
+
+            alert("Product Added Successfully! 🚀");
+            
+            // Reset fields
+            document.getElementById('pName').value = "";
+            document.getElementById('pPrice').value = "";
+            document.getElementById('pImg').value = "";
+            document.getElementById('pStock').value = "";
+            document.getElementById('pDesc').value = "";
+        }
+
+        function resetDatabase() {
+    if (confirm("Are you sure? This will delete all your added products and restore the original store!")) {
+        localStorage.removeItem("techStore_products");
+        alert("Database Reset Successfully! 🔄");
+    
+        window.location.href = 'index.html';
+    }
+}
+    </script>
+</body>
+</html>
