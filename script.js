@@ -51,7 +51,7 @@ function renderProducts(list) {
     grid.innerHTML = "";
 
     list.forEach(p => {
-        const liked = wishlist.includes(Number(p.id)); // ID matching fix
+        const liked = wishlist.includes(Number(p.id)); 
         const rating = randomRating();
         const isOutOfStock = p.stock <= 0;
         const badge = isOutOfStock ? "🚫 Sold Out" : (p.stock < 10 ? "⚠️ Low Stock" : "🔥 Trending");
@@ -253,6 +253,36 @@ function showOrderHistory() {
     orderHistory.forEach(order => {
         grid.innerHTML += `<div class="card"><strong>Order ID: ${order.orderID}</strong><p>Total: $${order.total}</p></div>`;
     });
+}
+
+// 9. PAYMENT MODAL FUNCTIONS
+function openPayment() {
+    if (cart.length === 0) return showToast("Cart is empty! 🛒");
+    document.getElementById("payment-modal").style.display = "flex";
+    toggleCart(); // Close sidebar
+}
+
+function completePayment() {
+    const total = totalPrice.innerText;
+    const orderID = "TS" + Math.floor(Math.random() * 1000000);
+
+    // Stock update kara
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        if (product) product.stock -= item.qty;
+    });
+    localStorage.setItem("techStore_products", JSON.stringify(products));
+
+    // Order history save kara
+    orderHistory.push({ orderID, total, date: new Date().toLocaleDateString() });
+    localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+
+    // Reset everything
+    cart = [];
+    updateCart();
+    document.getElementById("payment-modal").style.display = "none";
+    showToast("Order Successful! 🎉 ID: " + orderID);
+    renderProducts(products); 
 }
 
 // Dark Mode Toggle
